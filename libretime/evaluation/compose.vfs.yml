@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: local/evaluation-postgres:15
+  rabbitmq:
+    image: local/evaluation-rabbitmq:3.13-alpine
+  api:
+    image: local/evaluation-libretime-api:4.5.0
+  worker:
+    image: local/evaluation-libretime-worker:4.5.0
+  legacy:
+    image: local/evaluation-libretime-legacy:4.5.0
+  nginx:
+    image: local/evaluation-libretime-nginx:4.5.0
+  analyzer:
+    image: local/evaluation-libretime-analyzer:4.5.0
+  playout:
+    image: local/evaluation-libretime-playout:4.5.0
+  liquidsoap:
+    image: local/evaluation-libretime-playout:4.5.0
+  icecast:
+    image: local/evaluation-icecast:2.4.4

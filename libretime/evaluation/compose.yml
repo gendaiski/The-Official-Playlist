@@ -1,0 +1,101 @@
+name: libretime-evaluation
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: libretime
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run evaluation/setup.py}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U libretime]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_VHOST: /libretime
+      RABBITMQ_DEFAULT_USER: libretime
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Run evaluation/setup.py}
+    volumes: [rabbitmq_data:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD-SHELL, nc -z 127.0.0.1 5672]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  api:
+    image: ghcr.io/libretime/libretime-api:4.5.0
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro, media:/srv/libretime]
+    restart: unless-stopped
+  worker:
+    image: ghcr.io/libretime/libretime-worker:4.5.0
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro]
+    environment: {LIBRETIME_GENERAL_PUBLIC_URL: 'http://nginx:8080', NO_PROXY: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast', no_proxy: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast'}
+    restart: unless-stopped
+  legacy:
+    image: ghcr.io/libretime/libretime-legacy:4.5.0
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro, media:/srv/libretime]
+    restart: unless-stopped
+  nginx:
+    image: ghcr.io/libretime/libretime-nginx:4.5.0
+    depends_on: [legacy, api]
+    ports: [127.0.0.1:18080:8080]
+    volumes: [media:/srv/libretime:ro]
+    restart: unless-stopped
+  analyzer:
+    image: ghcr.io/libretime/libretime-analyzer:4.5.0
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro, media:/srv/libretime]
+    environment: {LIBRETIME_GENERAL_PUBLIC_URL: 'http://nginx:8080', NO_PROXY: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast', no_proxy: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast'}
+    restart: unless-stopped
+  playout:
+    image: ghcr.io/libretime/libretime-playout:4.5.0
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro, playout_data:/app]
+    environment: {LIBRETIME_GENERAL_PUBLIC_URL: 'http://nginx:8080', NO_PROXY: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast', no_proxy: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast'}
+    restart: unless-stopped
+  liquidsoap:
+    image: ghcr.io/libretime/libretime-playout:4.5.0
+    command: /usr/local/bin/libretime-liquidsoap
+    init: true
+    ulimits: {nofile: 1024}
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+    volumes: [./private/config.yml:/etc/libretime/config.yml:ro, playout_data:/app]
+    environment: {LIBRETIME_GENERAL_PUBLIC_URL: 'http://nginx:8080', NO_PROXY: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast', no_proxy: 'localhost,127.0.0.1,nginx,api,legacy,postgres,rabbitmq,liquidsoap,icecast'}
+    ports: [127.0.0.1:18001:8001, 127.0.0.1:18002:8002]
+    restart: unless-stopped
+  icecast:
+    image: ghcr.io/libretime/icecast:2.4.4
+    ports: [127.0.0.1:18000:8000]
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD:?Run evaluation/setup.py}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD:?Run evaluation/setup.py}
+      ICECAST_RELAY_PASSWORD: ${ICECAST_RELAY_PASSWORD:?Run evaluation/setup.py}
+    restart: unless-stopped
+volumes:
+  postgres_data: {}
+  rabbitmq_data: {}
+  media: {}
+  playout_data: {}
