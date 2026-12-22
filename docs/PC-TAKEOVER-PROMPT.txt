@@ -1,0 +1,91 @@
+Take over The Official Playlist and its existing LibreTime installation on this PC.
+
+PRIORITY
+Recover and preserve the original Official Playlist HTML application containing
+the system. Ahmed reported it in another chat called "Fish Code Design System".
+Ask for the original export/direct file link if it is not accessible locally.
+Do not replace it with an invented dashboard or call another app its original HTML.
+
+PROJECT REPOSITORY
+https://github.com/gendaiski/The-Official-Playlist
+Read README.md, docs/HANDOFF.md, docs/MISSING-ASSETS.md and docs/WEEKLY-SCAN.md.
+Find and use the source-copy PR if this material is not yet merged.
+
+LOCAL INSTALLATION
+Find the existing Windows LibreTime checkout and protected station URL in the
+user's local task context. They are deliberately omitted from this public file.
+Do not assume this source snapshot is newer than the live installation.
+
+REQUIREMENTS
+Preserve LibreTime's ORIGINAL interface, real Docker backend, PostgreSQL/media
+persistence, and real audio broadcasting. This supersedes an earlier UI redesign
+request. Preserve original administration, upload/analysis, playlists, calendar
+scheduling and playable MP3 output. Keep private access protected.
+
+The Official Playlist is the intended library integration. First inspect its
+actual HTML/code and data and repair/verify the station. Metadata or streaming
+service links are not automatically local broadcastable media. Do not import,
+schedule or replace current programming without authorization for that operation.
+
+INSPECT BEFORE CHANGING
+Read AGENTS.md. Inspect the actual working tree, branch, remotes and uncommitted
+changes. Locate real Compose files, overrides, project name, startup tasks and
+private config locations without printing their contents. Check Docker Desktop,
+container health, mounted volumes, disk space, internal networking, gateway routes,
+Tailscale protection and HTTPS /main routing. Distinguish route/gateway failures
+from application failures. Do not overwrite this installation with an older copy
+or create a competing stack with empty volumes.
+
+HISTORICAL EVIDENCE
+Original pinned LibreTime 4.5.0 commit:
+f429339bfc6ef13e125f1251bddf9e32bb822231
+The private Project-Atlas handoff was verified against its 46-file SHA manifest.
+Cloud diagnostic PR: https://github.com/gendaiski/Project-Atlas/pull/44
+Its six checker tests passed, including generated MP3 and silence decoding.
+On October 29, 2026, cloud requests to the protected station returned 503/502;
+/login and /main returned 502. The cloud session could not manage this Windows PC.
+Those responses do not establish that Windows Docker was broken. Recheck locally.
+No live repair, successful admin login, restart-persistence test or actual current
+broadcast was demonstrated in that cloud task.
+
+SECURITY AND DATA
+Never print/commit passwords, API keys, sessions, private config, .env, database
+backups, media or sensitive logs. Use locally configured credentials without
+asking the user to paste them into chat. Preserve TLS and access controls.
+Do not create a public tunnel, remove authentication or disable Host/Origin checks.
+Do not run docker compose down -v, delete volumes, reset databases or rotate
+working credentials. Before data/migration changes verify usable backups.
+Do not provision paid infrastructure or relocate hosting without authorization.
+
+CONFIG CAUTIONS
+evaluation/setup.py rewrites private configuration and defaults to local URLs
+without overrides; do not use it as a health check on the live station.
+evaluation/configure-station.py changes station state. Inspect before use.
+The VFS/flattened-image adaptation belonged to an old constrained cloud host;
+do not apply it to this PC without evidence it is required.
+The optional operations/libretime_check.py is read-only, but confirm its Compose
+project matches the actual deployment before interpreting missing-service results.
+
+FIX AND VERIFY
+Make minimal evidence-based fixes. Separately verify original admin login and
+usable authenticated interface, container/internal-service health, real existing
+database/media, authorized test upload and completed analysis, playlists and
+scheduling without disrupting current programming, actual Liquidsoap-to-Icecast
+playout, decoded non-silent /main MP3, and protected HTTPS player routing without
+mixed content or incorrect hostnames. Listen where possible.
+After backup checks and at a suitable interruption window, verify database and
+media persistence across service restart. Do not interrupt an active broadcast
+merely for a test. A login form is not admin authentication; HTTP 200 is not proof
+of audio; mounts are not persistence proof; generated test fixtures are not the
+actual station broadcast. Do not claim FM output without transmitter-path evidence.
+
+SOURCE CONTROL AND DELIVERY
+Use codex/<task> branches and PRs; do not push changes directly to main or upstream
+LibreTime. Inspect remotes and preserve unrelated local edits. Keep private repos
+private; this Official Playlist repository is public. Preserve AGPL notices and
+corresponding-source/build instructions. Do routine authorized work autonomously.
+
+Deliver actual tested protected station/admin and MP3 URLs, source branch/PR,
+what was broken/fixed/deployed, separate admin/backend/analysis/scheduling/audio/
+persistence results, and exact remaining blockers. Do not deliver a localhost link
+or claim success without real live tests. Never invent playlist or scan data.

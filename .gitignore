@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.env.local
+private/
+results/
+node_modules/
+.venv/
+*.sql
+*.dump
+*.sqlite
+*.sqlite3
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
